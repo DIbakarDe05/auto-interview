@@ -1,0 +1,84 @@
+const mongoose=require('mongoose')
+
+const technicalQuestionsSchema=new mongoose.Schema({
+    question:{
+        type:String,
+        required:[true,'Question is required']
+    },
+    answer:{
+        type:String,
+        required:[true,'Answer is required']
+    }
+},{
+    _id:false
+})
+
+const behavioralQuestionsSchema=new mongoose.Schema({
+    question:{
+        type:String,
+        required:[true,'Question is required']
+    },
+    answer:{
+        type:String,
+        required:[true,'Answer is required']
+    }
+},{
+    _id:false
+})
+
+const skillGapsSchema=new mongoose.Schema({
+    skill:{
+        type:String,
+        required:[true,'Skill is required']
+    },
+    severity:{
+        type:String,
+        enum:['low','medium','high']
+    }
+},{
+    _id:false
+})
+
+const preparationPlanSchema=new mongoose.Schema({
+    day:{
+        type:Number,
+        required:[true,'Day is required']
+    },
+    focus:{
+        type:String,
+        required:[true,'Activity is required']
+    },
+    tasks:[{
+        type:String,
+        required:[true,'Task is required']
+    }]
+},{
+    _id:false
+})
+
+const interviewReportSchema=new mongoose.Schema({
+    jobdescription:{
+        type:String,
+        required:[true,'Job description is required']
+    },
+    resume:{
+        type:String
+    },
+    selfDescription:{
+
+    },
+    mathScore:{
+        type:Number,
+        min:0,
+        max:100
+    },
+    technicalQuestions:[technicalQuestionsSchema],
+    behavioralQuestions:[behavioralQuestionsSchema],
+    skillGaps:[skillGapsSchema],
+    preparationPlan:[preparationPlanSchema]
+},{
+    timestamps:true
+})
+
+const InterviewReportModel=mongoose.model('InterviewReport',interviewReportSchema)
+module.exports=InterviewReportModel
