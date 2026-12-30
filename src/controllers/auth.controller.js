@@ -102,8 +102,22 @@ async function logoutUser(req,res){
     })
 }
 
+async function getMeUser(req,res){
+    const user =await userModel.findById(req.user.id)
+
+    res.status(200).json({
+        message:'user detail fetched successfully',
+        user:{
+            id:user._id,
+            username:user.username,
+            email:user.email
+        }
+    })
+}
+
 module.exports={
     registerUserController,
     loginUser,
-    logoutUser
+    logoutUser,
+    getMeUser
 }
