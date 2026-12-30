@@ -13,5 +13,5 @@ authRouter.get('/logout',authController.logoutUser)
  * @access Private
  */
 
-authRouter.get('/get-me',authController.getMe)
+authRouter.get('/get-me',authController.getMeUser)
 module.exports=authRouter
