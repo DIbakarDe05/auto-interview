@@ -4,17 +4,17 @@ const interviewReportModel=require('../models/interviewReport.model')
 
 async function generateInterviewReportController(req,res){
     const resumeFile=req.file
-    const resumeContent=await pdfParse(resumeFile.buffer)
+    const resumeContent=await (new pdfParse.PDFParse(Uint8Array.from(req.file.buffer))).getText()
     const {selfDescription,jobDescription}=req.body
     const interviewReportbyAi = await generateInterviewReport.generateInterviewReport({
-        resume:resumeContent,
+        resume:resumeContent.text,
         selfDescription,
         jobDescription
     })
     
     const interviewReport=await interviewReportModel({
         user:req.user.id,
-        resume:resumeContent,
+        resume:resumeContent.text,
         selfDescription,
         jobDescription,
         ...interviewReportbyAi
