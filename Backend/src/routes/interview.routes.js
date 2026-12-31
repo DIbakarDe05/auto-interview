@@ -27,8 +27,4 @@ interviewRouter.get('/', authMiddleware.authUser, interviewController.getAllInte
 
 interviewRouter.get('/report/:interviewId', authMiddleware.authUser, interviewController.getInterviewReportbyIdController);
 
-
-interviewRouter.post('/resume/pdf/:interviewReportId', authMiddleware.authUser, interviewController.generateResumePdfController);
-
-
 module.exports = interviewRouter;
