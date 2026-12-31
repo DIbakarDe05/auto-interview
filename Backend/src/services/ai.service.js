@@ -7,7 +7,7 @@ const ai=new GoogleGenAI({
 })
 
 const interviewReportSchema = z.object({
-    matchscore: z.number().describe('a score between 0 and 100 indicating how well the candidate matches the job description'),
+    matchScore: z.number().describe('a score between 0 and 100 indicating how well the candidate matches the job description'),
 
     technicalQuestions: z.array(z.object({
         question: z.string().describe('The technical question can be asked in the interview'),
@@ -94,7 +94,7 @@ async function generateResumePdf({resume,selfDescription,jobDescription}){
         contents: prompt,
         config:{
             responseMimeType:"application/json",
-            responseJsonSchema: z.toJSONSchema(interviewReportSchema)
+            responseJsonSchema: z.toJSONSchema(resumepdfSchema)
         }
     })
 

@@ -1,6 +1,6 @@
 const express=require('express')
 const authController=require('../controllers/auth.controller')
-
+const authMiddleware = require('../middleware/auth.middleware')
 const authRouter=express.Router()
 
 authRouter.post('/register',authController.registerUserController)
@@ -12,6 +12,5 @@ authRouter.get('/logout',authController.logoutUser)
  * @description get the current logged in user
  * @access Private
  */
-
-authRouter.get('/get-me',authController.getMeUser)
+authRouter.get('/get-me',authMiddleware,authController.getMeUser)
 module.exports=authRouter

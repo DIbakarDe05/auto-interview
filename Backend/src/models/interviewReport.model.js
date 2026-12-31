@@ -5,6 +5,9 @@ const technicalQuestionsSchema=new mongoose.Schema({
         type:String,
         required:[true,'Question is required']
     },
+    intention: {
+        type: String
+    },
     answer:{
         type:String,
         required:[true,'Answer is required']
@@ -17,6 +20,9 @@ const behavioralQuestionsSchema=new mongoose.Schema({
     question:{
         type:String,
         required:[true,'Question is required']
+    },
+    intention: {
+        type: String
     },
     answer:{
         type:String,
@@ -57,7 +63,7 @@ const preparationPlanSchema=new mongoose.Schema({
 })
 
 const interviewReportSchema=new mongoose.Schema({
-    jobdescription:{
+    jobDescription:{
         type:String,
         required:[true,'Job description is required']
     },
@@ -65,9 +71,9 @@ const interviewReportSchema=new mongoose.Schema({
         type:String
     },
     selfDescription:{
-
+        type:String,
     },
-    mathScore:{
+    matchScore:{
         type:Number,
         min:0,
         max:100

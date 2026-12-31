@@ -3,16 +3,21 @@ const {generateInterviewReport,generateResumePdf}=require("../services/ai.servic
 const interviewReportModel=require('../models/interviewReport.model')
 
 async function generateInterviewReportController(req,res){
-    const resumeFile=req.file
-    const resumeContent=await (new pdfParse.PDFParse(Uint8Array.from(req.file.buffer))).getText()
+    let resumeContent = { text: "" }
+
+    if (req.file) {
+        resumeContent = await (new pdfParse.PDFParse({
+            data: Uint8Array.from(req.file.buffer)
+        })).getText()
+    }
     const {selfDescription,jobDescription}=req.body
-    const interviewReportbyAi = await generateInterviewReport.generateInterviewReport({
+    const interviewReportbyAi = await generateInterviewReport({
         resume:resumeContent.text,
         selfDescription,
         jobDescription
     })
     
-    const interviewReport=await interviewReportModel({
+    const interviewReport=await interviewReportModel.create({
         user:req.user.id,
         resume:resumeContent.text,
         selfDescription,
@@ -29,7 +34,7 @@ async function generateInterviewReportController(req,res){
 
 async function getInterviewReportbyIdController(req,res){
     const {interviewId} = req.params
-    const interviewReport=await interviewReportModel.findById({
+    const interviewReport=await interviewReportModel.findOne({
         _id: interviewId,
         user: req.user.id
     })
@@ -56,7 +61,10 @@ async function getAllInterviewReportsController(req,res){
 
 async function generateResumePdfController(req,res){
     const {interviewReportId}=req.params
-    const interviewReport=await interviewReportModel.findById({interviewReportId})
+    const interviewReport = await interviewReportModel.findOne({
+        _id: interviewReportId,
+        user: req.user.id
+    })
     if(!interviewReport){
         return res.status(404).json({
             message:'Interview report not found'
